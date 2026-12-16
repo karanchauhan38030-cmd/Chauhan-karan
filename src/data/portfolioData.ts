@@ -1,34 +1,16 @@
-export type ProjectCategory =
-  | 'All'
-  | 'Social Media Designs'
-  | 'Instagram Post Designs'
-  | 'Facebook Creatives'
-  | 'AI Generated Videos'
-  | 'Business Branding'
-  | 'Website Design';
-
-export interface ProjectItem {
-  id: string;
-  title: string;
-  category: Exclude<ProjectCategory, 'All'>;
-  shortDescription: string;
-  fullDescription: string;
-  imageUrl?: string;
-  customPreviewType?: 'social-grid';
-  toolsUsed: string[];
-  deliverables: string[];
-  isSamplePlaceholder: true;
-  aspectNote: string;
-}
-
-export interface GalleryItem {
+export interface RealProjectItem {
   id: string;
   title: string;
   category: string;
-  caption: string;
-  imageUrl?: string;
-  customPreviewType?: 'social-grid' | 'campaign-wireframe';
-  isPlaceholder: true;
+  description: string;
+  link?: string;
+}
+
+export interface CreativeVideoItem {
+  id: string;
+  title: string;
+  videoSrc: string;
+  posterSrc?: string;
 }
 
 export interface SkillItem {
@@ -76,7 +58,7 @@ export interface ToolItem {
 
 /**
  * Editable Personal & Portfolio Configuration
- * Update any personal text, links, skills, tools, or sample project entries here.
+ * Update any personal text, links, skills, tools, real projects, or uploaded videos here.
  */
 export const PERSONAL_INFO = {
   brandName: 'CHAUHAN KARAN',
@@ -246,153 +228,18 @@ export const TOOLS_DATA: ToolItem[] = [
   },
 ];
 
-export const PROJECT_CATEGORIES: ProjectCategory[] = [
-  'All',
-  'Social Media Designs',
-  'Instagram Post Designs',
-  'Facebook Creatives',
-  'AI Generated Videos',
-  'Business Branding',
-  'Website Design',
-];
+/**
+ * Add verified real projects here as you complete them.
+ * Fake, demo, or placeholder projects have been removed.
+ */
+export const REAL_PROJECTS: RealProjectItem[] = [];
 
-export const PROJECTS_DATA: ProjectItem[] = [
-  {
-    id: 'sample-social-media-designs',
-    title: 'Minimalist Brand Launch Social Kit',
-    category: 'Social Media Designs',
-    shortDescription:
-      'A coordinated multi-platform social post kit designed for consistent brand storytelling and clean visual hierarchy.',
-    fullDescription:
-      'Sample practice project demonstrating a structured social media campaign kit. Includes announcement posts, product feature slides, and typography-driven quote templates created for cross-channel consistency.',
-    customPreviewType: 'social-grid',
-    toolsUsed: ['Canva', 'Meta Business Suite'],
-    deliverables: ['Square Feed Templates', 'Announcement Carousel', 'Content Calendar Concept'],
-    isSamplePlaceholder: true,
-    aspectNote: 'Sample Practice Project · Editable Placeholder',
-  },
-  {
-    id: 'sample-instagram-post-designs',
-    title: 'Editorial Instagram Carousel Series',
-    category: 'Instagram Post Designs',
-    shortDescription:
-      'Cohesive Instagram grid aesthetics and educational carousel slides built with crisp whitespace and electric blue accents.',
-    fullDescription:
-      'Sample practice project showcasing an editorial Instagram feed layout. Focused on balanced typography, clean product framing, and swipeable educational slides tailored for high visual clarity.',
-    imageUrl: '/src/assets/images/project_instagram_campaign_1797316465532.jpg',
-    toolsUsed: ['Canva', 'Instagram Marketing'],
-    deliverables: ['9-Grid Feed Preview', 'Carousel Post Series', 'Story Frame Templates'],
-    isSamplePlaceholder: true,
-    aspectNote: 'Sample Practice Project · Editable Placeholder',
-  },
-  {
-    id: 'sample-facebook-creatives',
-    title: 'Lifestyle Seasonal Ad Creative Suite',
-    category: 'Facebook Creatives',
-    shortDescription:
-      'Clean promotional ad banners and campaign visuals formatted for desktop and mobile Facebook placements.',
-    fullDescription:
-      'Sample practice project illustrating digital ad creative variations for a lifestyle collection. Designed with clear headlines, clean product imagery, and focused call-to-action placement.',
-    imageUrl: '/src/assets/images/project_facebook_creative_1797316466188.jpg',
-    toolsUsed: ['Canva', 'Meta Business Suite', 'Facebook Marketing'],
-    deliverables: ['Feed Ad Banner', 'Multi-Device Preview', 'Primary Text & Headline Copy'],
-    isSamplePlaceholder: true,
-    aspectNote: 'Sample Practice Project · Editable Placeholder',
-  },
-  {
-    id: 'sample-ai-generated-videos',
-    title: 'Short-Form AI Promo Reel Concept',
-    category: 'AI Generated Videos',
-    shortDescription:
-      'Storyboarded vertical promotional reel combining AI-assisted scene generation with crisp pacing and captions.',
-    fullDescription:
-      'Sample practice project exploring AI-assisted video workflows for short-form social reels. Covers scene prompt planning in Google Flow, storyboard sequencing, and clean promotional messaging.',
-    imageUrl: '/src/assets/images/project_ai_video_reel_1797316466810.jpg',
-    toolsUsed: ['Google Flow', 'Google AI Studio', 'AI Video Creation'],
-    deliverables: ['9:16 Reel Storyboard', 'AI Scene Prompts', 'Caption Script'],
-    isSamplePlaceholder: true,
-    aspectNote: 'Sample Practice Project · Editable Placeholder',
-  },
-  {
-    id: 'sample-business-branding',
-    title: 'Modern Corporate Identity Mockup',
-    category: 'Business Branding',
-    shortDescription:
-      'Clean visual identity system featuring minimalist stationery, brand colors, and structured presentation guidelines.',
-    fullDescription:
-      'Sample practice project presenting a cohesive brand identity direction. Demonstrates how typography, restrained electric blue color accents, and clean layout grids translate across business stationery and digital touchpoints.',
-    imageUrl: '/src/assets/images/project_business_branding_1797316466703.jpg',
-    toolsUsed: ['Canva', 'Google Business Profile'],
-    deliverables: ['Business Card Concept', 'Letterhead Layout', 'Visual Direction Sheet'],
-    isSamplePlaceholder: true,
-    aspectNote: 'Sample Practice Project · Editable Placeholder',
-  },
-  {
-    id: 'sample-website-design',
-    title: 'Minimalist Service Showcase Website',
-    category: 'Website Design',
-    shortDescription:
-      'Responsive pure-white web layout concept focused on clean typography, clear service framing, and contact conversion.',
-    fullDescription:
-      'Sample practice project demonstrating a modern minimalist website structure. Prioritizes generous white space, intuitive section flow, custom domain readiness, and accessible navigation across devices.',
-    imageUrl: '/src/assets/images/project_website_design_1797316467068.jpg',
-    toolsUsed: ['UI/UX & Web Plan Process', 'Google AI Studio', 'Domain Setup'],
-    deliverables: ['Landing Page Layout', 'Responsive Grid Concept', 'SEO Metadata Structure'],
-    isSamplePlaceholder: true,
-    aspectNote: 'Sample Practice Project · Editable Placeholder',
-  },
-];
-
-export const WORK_GALLERY_DATA: GalleryItem[] = [
-  {
-    id: 'gallery-instagram-grid',
-    title: 'Instagram Brand Grid Showcase',
-    category: 'Canva & Social Design',
-    caption: 'Sample visual layout demonstrating cohesive 9-grid feed aesthetics and typography balance.',
-    imageUrl: '/src/assets/images/project_instagram_campaign_1797316465532.jpg',
-    isPlaceholder: true,
-  },
-  {
-    id: 'gallery-facebook-ad',
-    title: 'Facebook Campaign Ad Creatives',
-    category: 'Paid Social Creative',
-    caption: 'Multi-device creative presentation designed for Meta Business Suite ad placements.',
-    imageUrl: '/src/assets/images/project_facebook_creative_1797316466188.jpg',
-    isPlaceholder: true,
-  },
-  {
-    id: 'gallery-ai-video',
-    title: 'AI Promo Reel Timeline & Scenes',
-    category: 'Google Flow & AI Video',
-    caption: 'Sample short-form vertical reel storyboard built around AI-assisted scene generation.',
-    imageUrl: '/src/assets/images/project_ai_video_reel_1797316466810.jpg',
-    isPlaceholder: true,
-  },
-  {
-    id: 'gallery-brand-identity',
-    title: 'Business Identity & Stationery',
-    category: 'Business & Startup Branding',
-    caption: 'Clean corporate stationery and visual identity direction for startup launches.',
-    imageUrl: '/src/assets/images/project_business_branding_1797316466703.jpg',
-    isPlaceholder: true,
-  },
-  {
-    id: 'gallery-web-ui',
-    title: 'Responsive Web Interface Mockup',
-    category: 'UI/UX & Web Planning',
-    caption: 'Structured website layout prioritizing clean navigation, white space, and conversion clarity.',
-    imageUrl: '/src/assets/images/project_website_design_1797316467068.jpg',
-    isPlaceholder: true,
-  },
-  {
-    id: 'gallery-campaign-blueprint',
-    title: 'Campaign Strategy & Funnel Map',
-    category: 'Digital Marketing Fundamentals',
-    caption: 'Sample interactive wireframe illustrating awareness, engagement, and WhatsApp lead flow.',
-    customPreviewType: 'campaign-wireframe',
-    isPlaceholder: true,
-  },
-];
+/**
+ * Add ONLY your 5 original uploaded video files here (placed in /public/videos/).
+ * Example:
+ * { id: 'video-1', title: 'Project Video 1', videoSrc: '/videos/video-1.mp4' }
+ */
+export const CREATIVE_VIDEOS: CreativeVideoItem[] = [];
 
 export const LEARNING_JOURNEY = {
   training: {
