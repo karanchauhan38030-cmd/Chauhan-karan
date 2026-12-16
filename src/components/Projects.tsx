@@ -9,10 +9,10 @@ import {
 
 function SocialGridMockupPreview() {
   return (
-    <div className="flex h-full w-full items-center justify-center bg-[#F7F9FC] p-5 sm:p-6">
+    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#F5F9FF] to-[#EBF2FF] p-5 sm:p-6">
       <div className="grid w-full max-w-md grid-cols-3 gap-3">
-        <div className="col-span-2 flex flex-col justify-between rounded-xl border border-neutral-200/80 bg-white p-4 shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
-          <span className="text-[10px] font-semibold tracking-wider text-[#356AE6] uppercase">
+        <div className="col-span-2 flex flex-col justify-between rounded-xl border border-blue-100 bg-white/90 p-4 shadow-[0_2px_12px_rgba(37,99,235,0.05)]">
+          <span className="text-[10px] font-semibold tracking-wider text-[#2563EB] uppercase">
             Launch Series
           </span>
           <div className="mt-4">
@@ -23,22 +23,22 @@ function SocialGridMockupPreview() {
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-center rounded-xl bg-[#356AE6] p-3 text-center text-white">
+        <div className="flex flex-col items-center justify-center rounded-xl bg-[#2563EB] p-3 text-center text-white">
           <span className="font-[var(--font-display)] text-lg font-bold leading-none">04</span>
           <span className="mt-1 text-[10px] text-white/85">Slide Format</span>
         </div>
 
-        <div className="flex flex-col justify-between rounded-xl border border-neutral-200/80 bg-white p-3">
-          <div className="h-6 w-6 rounded-md bg-[#356AE6]/10" />
+        <div className="flex flex-col justify-between rounded-xl border border-blue-100 bg-white/90 p-3">
+          <div className="h-6 w-6 rounded-md bg-[#2563EB]/10" />
           <p className="mt-4 text-[11px] font-medium text-[#171717]">Brand Grid</p>
         </div>
 
-        <div className="col-span-2 flex items-center justify-between rounded-xl border border-neutral-200/80 bg-white px-4 py-3">
+        <div className="col-span-2 flex items-center justify-between rounded-xl border border-blue-100 bg-white/90 px-4 py-3">
           <div>
             <p className="text-xs font-semibold text-[#171717]">Consistent Color &amp; Type</p>
             <p className="text-[11px] text-neutral-500">Square · Carousel · Story</p>
           </div>
-          <Layers className="h-4 w-4 text-[#356AE6]" aria-hidden="true" />
+          <Layers className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
         </div>
       </div>
     </div>
@@ -54,7 +54,7 @@ function ProjectPreviewMedia({project}: {project: ProjectItem}) {
 
   if (!project.imageUrl || imgError) {
     return (
-      <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-neutral-50 p-6 text-center">
+      <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[#F8FAFF] p-6 text-center">
         <ImageIcon className="h-7 w-7 text-neutral-400" aria-hidden="true" />
         <p className="text-sm font-medium text-neutral-700">{project.title}</p>
         <p className="text-xs text-neutral-500">{project.category}</p>
@@ -99,25 +99,26 @@ export function Projects() {
   }, [selectedProject]);
 
   return (
-    <section id="projects" className="border-b border-neutral-100 bg-white py-20 sm:py-24">
+    <section
+      id="projects"
+      className="border-b border-blue-100/70 bg-gradient-to-b from-white via-[#F7FAFF] to-white py-20 sm:py-24"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[#356AE6] uppercase">
-              Portfolio Gallery
-            </p>
-            <h2 className="mt-3 text-balance font-[var(--font-display)] text-2xl font-bold tracking-tight text-[#171717] sm:text-3xl">
-              Selected Works
-            </h2>
-            <p className="mt-3 text-base text-neutral-600">
-              Editable sample concept projects demonstrating social media layouts, ad creatives, AI video workflows, and web design.
-            </p>
-          </div>
+        <div className="max-w-2xl">
+          <p className="text-xs font-semibold tracking-[0.14em] text-[#2563EB] uppercase">
+            Hands-On Exercises
+          </p>
+          <h2 className="mt-3 text-balance font-[var(--font-display)] text-2xl font-bold tracking-tight text-[#171717] sm:text-3xl">
+            Practical Projects
+          </h2>
+          <p className="mt-3 text-base text-neutral-600">
+            Editable sample practice projects demonstrating social media layouts, ad creatives, AI video workflows, branding, and website design.
+          </p>
         </div>
 
         <div
           role="tablist"
-          aria-label="Filter projects by category"
+          aria-label="Filter practical projects by category"
           className="mt-8 flex flex-wrap items-center gap-2"
         >
           {PROJECT_CATEGORIES.map((category) => {
@@ -129,10 +130,10 @@ export function Projects() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveCategory(category)}
-                className={`min-h-[40px] rounded-lg px-4 py-2 text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#356AE6] ${
+                className={`min-h-[40px] rounded-lg px-4 py-2 text-xs font-medium transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${
                   isActive
-                    ? 'bg-[#356AE6] text-white'
-                    : 'border border-neutral-200/80 bg-[#FAFAFA] text-neutral-600 hover:border-neutral-300 hover:text-[#171717]'
+                    ? 'bg-[#2563EB] text-white shadow-[0_4px_14px_rgba(37,99,235,0.22)]'
+                    : 'border border-blue-100 bg-white/80 text-neutral-600 hover:border-blue-200 hover:text-[#171717]'
                 }`}
               >
                 {category}
@@ -145,9 +146,9 @@ export function Projects() {
           {filteredProjects.map((project) => (
             <article
               key={project.id}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-neutral-200/80 bg-white transition-all duration-150 hover:border-neutral-300 hover:shadow-[0_6px_28px_rgba(0,0,0,0.04)]"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-blue-100/90 bg-white/80 backdrop-blur-md shadow-[0_8px_28px_rgba(37,99,235,0.05)] transition-all duration-150 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-[0_12px_32px_rgba(37,99,235,0.09)]"
             >
-              <div className="aspect-[4/3] w-full overflow-hidden border-b border-neutral-100 bg-neutral-50">
+              <div className="aspect-[4/3] w-full overflow-hidden border-b border-blue-100/70 bg-neutral-50">
                 <ProjectPreviewMedia project={project} />
               </div>
 
@@ -158,7 +159,7 @@ export function Projects() {
                     <span className="mx-1.5" aria-hidden="true">
                       ·
                     </span>
-                    <span className="text-[#356AE6]">Sample Concept</span>
+                    <span className="text-[#2563EB]">Sample Concept</span>
                   </p>
 
                   <h3 className="mt-2 font-[var(--font-display)] text-lg font-semibold leading-snug text-[#171717]">
@@ -174,7 +175,7 @@ export function Projects() {
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-4 py-2 text-xs font-medium text-[#171717] transition-colors duration-150 hover:border-[#356AE6] hover:text-[#356AE6] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#356AE6]"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-blue-100 bg-white px-4 py-2 text-xs font-medium text-[#171717] transition-colors duration-150 hover:border-[#2563EB] hover:text-[#2563EB] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
                   >
                     View Project
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -191,33 +192,33 @@ export function Projects() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 p-4 backdrop-blur-xs"
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-neutral-200 bg-white shadow-xl"
+            className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-blue-100 bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-neutral-100 px-6 py-4">
+            <div className="flex items-center justify-between border-b border-blue-100/80 bg-[#F8FAFF] px-6 py-4">
               <p className="text-xs font-medium text-neutral-500">
                 {selectedProject.category}
                 <span className="mx-1.5" aria-hidden="true">
                   ·
                 </span>
-                <span className="text-[#356AE6]">{selectedProject.aspectNote}</span>
+                <span className="text-[#2563EB]">{selectedProject.aspectNote}</span>
               </p>
 
               <button
                 type="button"
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close project preview"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-[#171717] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#356AE6]"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-blue-100 bg-white text-neutral-500 transition-colors hover:bg-blue-50 hover:text-[#171717] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="aspect-[16/10] w-full overflow-hidden border-b border-neutral-100 bg-neutral-50">
+            <div className="aspect-[16/10] w-full overflow-hidden border-b border-blue-100/70 bg-neutral-50">
               <ProjectPreviewMedia project={selectedProject} />
             </div>
 
@@ -233,7 +234,7 @@ export function Projects() {
                 {selectedProject.fullDescription}
               </p>
 
-              <div className="mt-6 grid grid-cols-1 gap-6 border-t border-neutral-100 pt-6 sm:grid-cols-2">
+              <div className="mt-6 grid grid-cols-1 gap-6 border-t border-blue-100/70 pt-6 sm:grid-cols-2">
                 <div>
                   <h4 className="text-xs font-semibold tracking-wider text-neutral-500 uppercase">
                     Tools &amp; Workflow
@@ -255,8 +256,8 @@ export function Projects() {
                 </div>
               </div>
 
-              <div className="mt-6 rounded-xl bg-[#FAFAFA] px-4 py-3 text-xs text-neutral-500">
-                Note: This is an editable sample placeholder created to showcase layout and design capability rather than client work.
+              <div className="mt-6 rounded-xl border border-blue-100/80 bg-[#F8FAFF] px-4 py-3 text-xs text-neutral-600">
+                Note: This is an editable sample practice placeholder created to showcase campaign layout and design skills rather than client work.
               </div>
             </div>
           </div>

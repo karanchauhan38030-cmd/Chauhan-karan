@@ -5,14 +5,14 @@
 
 import {About} from './components/About';
 import {Contact} from './components/Contact';
+import {DigitalMarketingTopics} from './components/DigitalMarketingTopics';
 import {Footer} from './components/Footer';
 import {Hero} from './components/Hero';
 import {LearningJourney} from './components/LearningJourney';
 import {Navbar} from './components/Navbar';
 import {Projects} from './components/Projects';
-import {Services} from './components/Services';
-import {Skills} from './components/Skills';
-import {Tools} from './components/Tools';
+import {SkillsAndTools} from './components/SkillsAndTools';
+import {WorkGallery} from './components/WorkGallery';
 
 export default function App() {
   return (
@@ -21,11 +21,11 @@ export default function App() {
       <main>
         <Hero />
         <About />
-        <Skills />
-        <Services />
-        <Projects />
-        <Tools />
+        <SkillsAndTools />
         <LearningJourney />
+        <DigitalMarketingTopics />
+        <Projects />
+        <WorkGallery />
         <Contact />
       </main>
       <Footer />

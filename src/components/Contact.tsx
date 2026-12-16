@@ -110,22 +110,25 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="bg-[#FAFAFA]/60 py-20 sm:py-24">
+    <section
+      id="contact"
+      className="bg-gradient-to-b from-white via-[#F5F9FF] to-[#EDF4FF]/70 py-20 sm:py-24"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-[0.14em] text-[#356AE6] uppercase">
+          <p className="text-xs font-semibold tracking-[0.14em] text-[#2563EB] uppercase">
             Contact
           </p>
           <h2 className="mt-3 text-balance font-[var(--font-display)] text-2xl font-bold tracking-tight text-[#171717] sm:text-3xl">
             Let&apos;s Work Together
           </h2>
           <p className="mt-3 text-base text-neutral-600">
-            Have a project or an opportunity? Let&apos;s connect and create something meaningful.
+            Have a project, internship, or opportunity? Let&apos;s connect and create something meaningful.
           </p>
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="flex flex-col justify-between rounded-2xl border border-neutral-200/80 bg-white p-6 sm:p-8 lg:col-span-5">
+          <div className="flex flex-col justify-between rounded-2xl border border-blue-100/90 bg-white/80 p-6 backdrop-blur-md shadow-[0_8px_30px_rgba(37,99,235,0.06)] sm:p-8 lg:col-span-5">
             <div>
               <h3 className="font-[var(--font-display)] text-lg font-semibold text-[#171717]">
                 Contact Information
@@ -136,7 +139,7 @@ export function Contact() {
 
               <dl className="mt-6 space-y-5">
                 <div className="flex items-start gap-3.5">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#356AE6]" aria-hidden="true" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]" aria-hidden="true" />
                   <div>
                     <dt className="text-xs text-neutral-500">Name &amp; Location</dt>
                     <dd className="mt-0.5 text-sm font-medium text-[#171717]">
@@ -147,13 +150,13 @@ export function Contact() {
 
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3.5">
-                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#356AE6]" aria-hidden="true" />
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]" aria-hidden="true" />
                     <div>
                       <dt className="text-xs text-neutral-500">Phone</dt>
                       <dd className="mt-0.5 text-sm font-medium text-[#171717] tabular-nums">
                         <a
                           href={`tel:+${PERSONAL_INFO.contact.phoneRaw}`}
-                          className="hover:text-[#356AE6] transition-colors"
+                          className="transition-colors hover:text-[#2563EB]"
                         >
                           {PERSONAL_INFO.contact.phoneDisplay}
                         </a>
@@ -164,7 +167,7 @@ export function Contact() {
                     type="button"
                     onClick={() => handleCopy(PERSONAL_INFO.contact.phoneDisplay, 'phone')}
                     aria-label="Copy phone number"
-                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-neutral-200 text-neutral-500 transition-colors hover:bg-neutral-50 hover:text-[#171717]"
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-blue-100 bg-white text-neutral-500 transition-colors hover:bg-blue-50 hover:text-[#171717]"
                   >
                     {copiedField === 'phone' ? (
                       <Check className="h-4 w-4 text-emerald-600" />
@@ -176,13 +179,13 @@ export function Contact() {
 
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3.5">
-                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#356AE6]" aria-hidden="true" />
+                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]" aria-hidden="true" />
                     <div className="min-w-0">
                       <dt className="text-xs text-neutral-500">Email</dt>
                       <dd className="mt-0.5 truncate text-sm font-medium text-[#171717]">
                         <a
                           href={`mailto:${PERSONAL_INFO.contact.email}`}
-                          className="hover:text-[#356AE6] transition-colors"
+                          className="transition-colors hover:text-[#2563EB]"
                         >
                           {PERSONAL_INFO.contact.email}
                         </a>
@@ -193,7 +196,7 @@ export function Contact() {
                     type="button"
                     onClick={() => handleCopy(PERSONAL_INFO.contact.email, 'email')}
                     aria-label="Copy email address"
-                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-neutral-200 text-neutral-500 transition-colors hover:bg-neutral-50 hover:text-[#171717]"
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-blue-100 bg-white text-neutral-500 transition-colors hover:bg-blue-50 hover:text-[#171717]"
                   >
                     {copiedField === 'email' ? (
                       <Check className="h-4 w-4 text-emerald-600" />
@@ -205,13 +208,13 @@ export function Contact() {
               </dl>
             </div>
 
-            <div className="mt-8 border-t border-neutral-100 pt-6">
+            <div className="mt-8 border-t border-blue-100/70 pt-6">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <a
                   href={PERSONAL_INFO.contact.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#356AE6] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#2957C7] whitespace-nowrap"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-medium text-white shadow-[0_6px_18px_rgba(37,99,235,0.2)] transition-all hover:bg-[#1D4ED8] whitespace-nowrap"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   WhatsApp
@@ -219,9 +222,9 @@ export function Contact() {
 
                 <a
                   href={`mailto:${PERSONAL_INFO.contact.email}`}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-neutral-200 bg-white px-4 py-2.5 text-sm font-medium text-[#171717] transition-colors hover:border-neutral-300 hover:bg-neutral-50 whitespace-nowrap"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-blue-100 bg-white px-4 py-2.5 text-sm font-medium text-[#171717] transition-colors hover:border-blue-200 hover:bg-blue-50/50 whitespace-nowrap"
                 >
-                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  <Mail className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
                   Email Me
                 </a>
               </div>
@@ -232,7 +235,7 @@ export function Contact() {
                   target="_blank"
                   rel="noopener noreferrer"
                   title="Editable Instagram profile placeholder"
-                  className="inline-flex min-h-[36px] items-center gap-1.5 font-medium text-neutral-600 transition-colors hover:text-[#356AE6]"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 font-medium text-neutral-600 transition-colors hover:text-[#2563EB]"
                 >
                   <Instagram className="h-4 w-4" aria-hidden="true" />
                   <span>Instagram ({PERSONAL_INFO.contact.instagramHandle})</span>
@@ -244,7 +247,7 @@ export function Contact() {
                   target="_blank"
                   rel="noopener noreferrer"
                   title="Editable LinkedIn profile placeholder"
-                  className="inline-flex min-h-[36px] items-center gap-1.5 font-medium text-neutral-600 transition-colors hover:text-[#356AE6]"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 font-medium text-neutral-600 transition-colors hover:text-[#2563EB]"
                 >
                   <Linkedin className="h-4 w-4" aria-hidden="true" />
                   <span>LinkedIn Profile</span>
@@ -254,7 +257,7 @@ export function Contact() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-neutral-200/80 bg-white p-6 sm:p-8 lg:col-span-7">
+          <div className="rounded-2xl border border-blue-100/90 bg-white/80 p-6 backdrop-blur-md shadow-[0_8px_30px_rgba(37,99,235,0.06)] sm:p-8 lg:col-span-7">
             {submittedData ? (
               <div className="flex h-full flex-col justify-center py-6">
                 <div className="flex items-center gap-3 text-emerald-700">
@@ -268,7 +271,7 @@ export function Contact() {
                   Thank you, <span className="font-medium text-[#171717]">{submittedData.name}</span>. Your message has been validated. Choose your preferred channel below to send it directly to Chauhan Karan:
                 </p>
 
-                <div className="mt-5 rounded-xl border border-neutral-200/80 bg-[#FAFAFA] p-4 text-sm text-neutral-700">
+                <div className="mt-5 rounded-xl border border-blue-100 bg-[#F8FAFF] p-4 text-sm text-neutral-700">
                   <p className="font-medium text-[#171717]">{submittedData.subject}</p>
                   <p className="mt-1 whitespace-pre-line text-neutral-600">{submittedData.message}</p>
                 </div>
@@ -276,7 +279,7 @@ export function Contact() {
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   <a
                     href={getMailtoLink(submittedData)}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#356AE6] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#2957C7]"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1D4ED8]"
                   >
                     <Mail className="h-4 w-4" aria-hidden="true" />
                     Send via Email
@@ -286,9 +289,9 @@ export function Contact() {
                     href={getWhatsAppLink(submittedData)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-neutral-200 bg-white px-5 py-2.5 text-sm font-medium text-[#171717] transition-colors hover:bg-neutral-50"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-blue-100 bg-white px-5 py-2.5 text-sm font-medium text-[#171717] transition-colors hover:bg-blue-50/50"
                   >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <MessageCircle className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
                     Send via WhatsApp
                   </a>
 
@@ -321,10 +324,10 @@ export function Contact() {
                       onChange={(e) => handleChange('name', e.target.value)}
                       aria-invalid={Boolean(errors.name)}
                       aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                      className={`mt-1.5 block w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#171717] placeholder:text-neutral-400 transition-colors focus:outline-none focus:ring-2 focus:ring-[#356AE6]/20 ${
+                      className={`mt-1.5 block w-full rounded-lg border bg-white/90 px-3.5 py-2.5 text-sm text-[#171717] placeholder:text-neutral-400 transition-colors focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 ${
                         errors.name
                           ? 'border-red-500 focus:border-red-500'
-                          : 'border-neutral-200 focus:border-[#356AE6]'
+                          : 'border-blue-100 focus:border-[#2563EB]'
                       }`}
                     />
                     {errors.name && (
@@ -356,10 +359,10 @@ export function Contact() {
                       onChange={(e) => handleChange('email', e.target.value)}
                       aria-invalid={Boolean(errors.email)}
                       aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                      className={`mt-1.5 block w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#171717] placeholder:text-neutral-400 transition-colors focus:outline-none focus:ring-2 focus:ring-[#356AE6]/20 ${
+                      className={`mt-1.5 block w-full rounded-lg border bg-white/90 px-3.5 py-2.5 text-sm text-[#171717] placeholder:text-neutral-400 transition-colors focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 ${
                         errors.email
                           ? 'border-red-500 focus:border-red-500'
-                          : 'border-neutral-200 focus:border-[#356AE6]'
+                          : 'border-blue-100 focus:border-[#2563EB]'
                       }`}
                     />
                     {errors.email && (
@@ -391,10 +394,10 @@ export function Contact() {
                     onChange={(e) => handleChange('subject', e.target.value)}
                     aria-invalid={Boolean(errors.subject)}
                     aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
-                    className={`mt-1.5 block w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#171717] placeholder:text-neutral-400 transition-colors focus:outline-none focus:ring-2 focus:ring-[#356AE6]/20 ${
+                    className={`mt-1.5 block w-full rounded-lg border bg-white/90 px-3.5 py-2.5 text-sm text-[#171717] placeholder:text-neutral-400 transition-colors focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 ${
                       errors.subject
                         ? 'border-red-500 focus:border-red-500'
-                        : 'border-neutral-200 focus:border-[#356AE6]'
+                        : 'border-blue-100 focus:border-[#2563EB]'
                     }`}
                   />
                   {errors.subject && (
@@ -425,10 +428,10 @@ export function Contact() {
                     onChange={(e) => handleChange('message', e.target.value)}
                     aria-invalid={Boolean(errors.message)}
                     aria-describedby={errors.message ? 'contact-message-error' : undefined}
-                    className={`mt-1.5 block w-full resize-y rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#171717] placeholder:text-neutral-400 transition-colors focus:outline-none focus:ring-2 focus:ring-[#356AE6]/20 ${
+                    className={`mt-1.5 block w-full resize-y rounded-lg border bg-white/90 px-3.5 py-2.5 text-sm text-[#171717] placeholder:text-neutral-400 transition-colors focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 ${
                       errors.message
                         ? 'border-red-500 focus:border-red-500'
-                        : 'border-neutral-200 focus:border-[#356AE6]'
+                        : 'border-blue-100 focus:border-[#2563EB]'
                     }`}
                   />
                   {errors.message && (
@@ -446,7 +449,7 @@ export function Contact() {
                 <div className="pt-1">
                   <button
                     type="submit"
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#356AE6] px-6 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#2957C7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#356AE6]"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-6 py-2.5 text-sm font-medium text-white shadow-[0_6px_18px_rgba(37,99,235,0.2)] transition-all duration-150 hover:bg-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
                   >
                     <Send className="h-4 w-4" aria-hidden="true" />
                     Send Message
